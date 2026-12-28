@@ -110,3 +110,19 @@ FCMP++ era — and a clean, implementation-level thing to raise with MRL.
 ---
 *Data: `g_dist.csv` on the node (T,R,G,layers,nin,nout). Reproduce: decode chain txs, group by
 `rctsig_prunable.reference_block`, cross-tabulate G × n_out; inspect batches sharing one R.*
+
+## Update (2026-12-28): 35,267-tx window
+
+A complete 1,501-block window (`3,105,500–3,107,000`) with 35,267 FCMP++ txs
+refines the picture in `09-large-g-measurement.md`:
+
+- G: 64.84% = 1, 15.37% = 2, 5.84% = 3–13, 13.95% > 13 (median 1, max 92).
+- Shared-`R` decomposition: only **0.17%** of txs have an anchor already >2
+  blocks stale at their first mined block (`minG > 2`); **19.4%** have G > 2
+  because they belong to a `minG=1` batch reused over multiple blocks.
+- The largest shared-`R` batch (`R=3,105,584`) links **4,096 txs over 90
+  blocks** (all 2-in/16-out), not the 96 seen in the 893-tx sample; top three
+  long-span clusters cover 18.1% of the window.
+- Same-block tip bursts (`R=T-1`) are public-tip clusters, not stale batches;
+  799/1,178 blocks contain ≥2 distinct anchors, so shared `R` groups builds but
+  does not stand out as rare on this single-actor chain.

@@ -19,7 +19,10 @@ Public discussion:
 - **`reference_block` is a build-time metadata field.** Transactions built
   against one tree snapshot share the same anchor. Grouping by it recovers
   coherent batches; on the single-actor stressnet it does not establish
-  prevalence or distinguish real independent actors.
+  prevalence or distinguish real independent actors. In a 35,267-tx stressnet
+  window, one shared anchor links 4,096 txs over 90 blocks; 19.4% of txs have
+  G>2 from batch broadcast spread, while only 0.17% start with an anchor >2
+  blocks stale.
 - **Wallet refresh behavior.** `wallet-rpc` defaults to a 20 s auto-refresh,
   `wallet-cli` to 90 s; the transaction builder uses the cached tree tip.
   Simulation: default intervals alone rarely cluster ordinary low-rate sends,
@@ -57,6 +60,7 @@ Public discussion:
 - `notes/06-stressnet-wallet-live-experiment.md` — live wallet2 `reference_block` sharing / refresh
 - `notes/07-fs-calibration-status.md` — `f_S` calibration status and OSPEAD artifact request
 - `notes/08-bjr-parametric-fit.md` — BJR + Patra-Sen + parametric `f_S` calibration and calibrated stressnet bracket
+- `notes/09-large-g-measurement.md` — 35,267-tx `reference_block`/`G` measurement and batch decomposition
 - `scripts/` — stdlib-only tools
 - `results/` — CSV and run outputs
 
