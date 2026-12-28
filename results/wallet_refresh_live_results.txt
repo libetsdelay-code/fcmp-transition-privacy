@@ -1,0 +1,15 @@
+address 9yj6w8dmUe6KQUBxDYgVh8E4DFx7EKT1HUHTzKuPFgfk7R88MepESLKEGCrX3HXGVSXde72PavpKL7JKhv4iQRyCRZpYnhH
+height {'height': 3156607}
+balance 13199999318025
+=== Test 1: auto_refresh disabled, manual refresh, 3 sequential transfers ===
+refresh {'height': None, 'blocks_fetched': 0, 'received_money': False}
+single 0 {'rct_type': 7, 'vin': 1, 'vout': 2, 'fee': 573750, 'reference_block': 3156606, 'n_tree_layers': 5, 'bytes': 6618} tx_hash 23585240e0d24840bcdb42601304afb3c30f8d0140b7ab6f4eaae926ed59492d
+single 1 {'rct_type': 7, 'vin': 2, 'vout': 2, 'fee': 681975, 'reference_block': 3156606, 'n_tree_layers': 5, 'bytes': 8765} tx_hash 702cce6160c440b16f56264b50c140dc1ac56d3ffac9409f6f4e065178874690
+single 2 {'rct_type': 7, 'vin': 1, 'vout': 2, 'fee': 573750, 'reference_block': 3156606, 'n_tree_layers': 5, 'bytes': 6618} tx_hash 03d7f272e95179ee5ad48fa5c175a6d7ff951eb504aba2b04027221250360696
+=== Test 2: transfer_split 20 destinations (batch build) ===
+transfer_split produced 2 txs; keys ['amount_list', 'amounts_by_dest_list', 'fee_list', 'multisig_txset', 'spent_key_images_list', 'tx_blob_list', 'tx_hash_list', 'unsigned_txset', 'weight_list']
+batch 0 {'rct_type': 7, 'vin': 1, 'vout': 16, 'fee': 721950, 'reference_block': 3156606, 'n_tree_layers': 5, 'bytes': 8594}
+batch 1 {'rct_type': 7, 'vin': 1, 'vout': 6, 'fee': 623400, 'reference_block': 3156606, 'n_tree_layers': 5, 'bytes': 7280}
+=== Test 3: auto_refresh 20s enabled; 2 sequential transfers ===
+auto20 0 {'rct_type': 7, 'vin': 2, 'vout': 2, 'fee': 681975, 'reference_block': 3156606, 'n_tree_layers': 5, 'bytes': 8765}
+auto20 1 {'rct_type': 7, 'vin': 1, 'vout': 2, 'fee': 573750, 'reference_block': 3156606, 'n_tree_layers': 5, 'bytes': 6618}

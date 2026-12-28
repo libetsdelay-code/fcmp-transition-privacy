@@ -1,0 +1,8 @@
+node height 3156608
+wallet height before {'height': 3156608}
+wallet height after disabling auto {'height': 3156608}
+no-refresh tx: {'ref': 3156607, 'layers': 5, 'vin': 2, 'vout': 2} wallet_height {'height': 3156608}
+refresh result {'blocks_fetched': 0, 'received_money': False}
+wallet height after refresh {'height': 3156608}
+post-refresh tx 0 {'ref': 3156607, 'layers': 5, 'vin': 2, 'vout': 2}
+post-refresh tx 1 {'ref': 3156607, 'layers': 5, 'vin': 2, 'vout': 2}

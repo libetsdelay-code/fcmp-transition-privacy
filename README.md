@@ -51,6 +51,8 @@ Public discussion:
 - `notes/03-migration-anonymity.md` — transition anonymity model and bracket
 - `notes/04-stressnet-measurements.md` — size / verification / scan measurements
 - `notes/05-stressnet-migration-result.md` — stressnet `migration_rho` result
+- `notes/06-stressnet-wallet-live-experiment.md` — live wallet2 `reference_block` sharing / refresh
+- `notes/07-fs-calibration-status.md` — `f_S` calibration status and OSPEAD artifact request
 - `scripts/` — stdlib-only tools
 - `results/` — CSV and run outputs
 
