@@ -1,0 +1,61 @@
+# FCMP++ transition privacy
+
+Independent research on Monero's ring-to-FCMP++ transition: what anonymity looks
+like during the adoption ramp, and what the per-transaction `reference_block`
+anchor reveals.
+
+Status: preliminary / in progress (2026-12-28).
+
+Public discussion:
+- [seraphis-migration/monero#512](https://github.com/seraphis-migration/monero/issues/512) — `reference_block` batch linkability
+- [seraphis-migration/monero#495](https://github.com/seraphis-migration/monero/issues/495) — stressnet measurements
+- [MAGIC Monero Fund application #52](https://github.com/MAGICGrants/Monero-Fund/issues/52) — funding application for this work
+
+## Findings in brief
+
+- **No spent-output-age leak in FCMP++.** The wallet sets
+  `reference_block = n_tree_synced_blocks - 1`, independent of which output is
+  spent. The ring-era spend-age/decoy analysis has no FCMP++ analogue.
+- **`reference_block` is a build-time metadata field.** Transactions built
+  against one tree snapshot share the same anchor. Grouping by it recovers
+  coherent batches; on the single-actor stressnet it does not establish
+  prevalence or distinguish real independent actors.
+- **Wallet refresh behavior.** `wallet-rpc` defaults to a 20 s auto-refresh,
+  `wallet-cli` to 90 s; the transaction builder uses the cached tree tip.
+  Simulation: default intervals alone rarely cluster ordinary low-rate sends,
+  while batch builders, exchange withdrawals, and offline signers share the
+  anchor by construction.
+- **Transition anonymity bracket.** Applying the effective-vs-nominal anonymity
+  metric (Möser et al. 2018 / OSPEAD lens) to FCMP. On the beta stressnet
+  (`N_t = 9,489,138` outputs), with the wallet2 gamma prior, the realistic
+  guessing effective set is ~1,182 outputs (`rho ~ 8,026`); the upgrade-oracle
+  gap is ~4.1x at 0.1% adoption and collapses to ~1.10x at 20%. The absolute
+  floor is prior-driven; a validated `f_S` is the next milestone.
+- **Stressnet cost measurements.** FCMP++ 2-in/2-out transaction ~8,765 B
+  (~4.0x CLSAG+BP+), cold verification ~49 ms, wallet scan ~0.059 ms/tx.
+
+## Caveats
+
+- Beta stressnet, dominated by one spam tool: the mechanism generalizes, the
+  prevalence does not.
+- Mainnet FCMP++ is not live yet. Stressnet numbers are not mainnet
+  predictions; the ring-era mainnet stand-in is a shape proxy only.
+- The effective-anonymity method is published prior art. This is an empirical
+  application, tooling, and wallet-behavior analysis, not a novel attack or a
+  fund-loss vulnerability.
+
+## Layout
+
+- `notes/01-reference-block-linkability.md` — G distribution and shared-R batches
+- `notes/02-wallet-refresh-behavior.md` — refresh intervals, code refs, simulation
+- `notes/03-migration-anonymity.md` — transition anonymity model and bracket
+- `notes/04-stressnet-measurements.md` — size / verification / scan measurements
+- `notes/05-stressnet-migration-result.md` — stressnet `migration_rho` result
+- `scripts/` — stdlib-only tools
+- `results/` — CSV and run outputs
+
+## License
+
+Text and notes: CC BY 4.0. Code: MIT (see `LICENSE`).
+
+Not affiliated with the Monero Project, MRL, or MAGIC Grants.
