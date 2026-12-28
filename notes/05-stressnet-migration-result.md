@@ -51,9 +51,10 @@ Oracle/realistic ratio: `4.09x` at 0.1% adoption, `3.21x` at 1%, `2.21x` at 5%,
   very low adoption (~4.1x) and collapses as adoption rises.
 - This is the stressnet chain, with a much smaller output set and different age
   distribution than mainnet (the mainnet ring-era stand-in bracket had
-  `N_t = 170.9M`, `A_inf_real = 37,131` under the same gamma prior). The
-  stressnet result is not a mainnet prediction; it is the first measurement on
-  an actual FCMP++ chain.
+  `N_t = 170.9M`, `A_inf_real = 37,131` under the gamma prior; with the
+  calibrated `f_S`, `N_t = 171.1M`, `A_inf_real = 9,069`, gap `1.50x` at 0.1%
+  adoption). The stressnet result is not a mainnet prediction; it is the first
+  measurement on an actual FCMP++ chain.
 - The absolute floor is prior-driven. Replacing the gamma prior with a
   provisional `f_S` moved the mainnet stand-in floor by ~7x. A calibrated
   OSPEAD-style `f_S` (BJR + Patra-Sen + parametric fit, MAP 23.57% vs OSPEAD

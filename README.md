@@ -35,8 +35,9 @@ Public discussion:
   guessing effective set is ~195 outputs (`rho ~ 48,729`); the upgrade-oracle
   gap is ~2.47x at 0.1% adoption and collapses to ~1.20x at 20%. Under the
   earlier wallet2 gamma stand-in the floor was ~1,182 outputs (`rho ~ 8,026`)
-  and the gap ~4.1x at 0.1%. The absolute floor remains prior-driven and
-  stressnet-specific.
+  and the gap ~4.1x at 0.1%. On the mainnet ring-era stand-in with the calibrated
+  `f_S`: `A_inf = 9,069` (`rho = 18,871`), gap `1.50x` at 0.1%. The absolute
+  floor remains prior-driven and stressnet-specific.
 - **Stressnet cost measurements.** FCMP++ 2-in/2-out transaction ~8,765 B
   (~4.0x CLSAG+BP+), cold verification ~49 ms, wallet scan ~0.059 ms/tx.
 
@@ -61,6 +62,7 @@ Public discussion:
 - `notes/07-fs-calibration-status.md` — `f_S` calibration status and OSPEAD artifact request
 - `notes/08-bjr-parametric-fit.md` — BJR + Patra-Sen + parametric `f_S` calibration and calibrated stressnet bracket
 - `notes/09-large-g-measurement.md` — 35,267-tx `reference_block`/`G` measurement and batch decomposition
+- `notes/10-m1-report.md` — consolidated M1 report: calibrated `f_S`, stressnet/mainnet brackets, prior sensitivity, G measurement
 - `scripts/` — stdlib-only tools
 - `results/` — CSV and run outputs
 

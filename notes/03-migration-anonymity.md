@@ -104,6 +104,16 @@ adoption and collapses to 1× within a few percent under **both** priors. Even t
 worst cell (~2,670) is enormous next to ring-sig's effective ~4; the transition's
 marginal oracle cost is small.
 
+### Update: calibrated `f_S` (2026-12-28)
+
+Re-ran the mainnet ring-era stand-in with the calibrated direct-Beta `f_S` from
+`08-bjr-parametric-fit.md` (tip 3,838,114, `N_t = 171,134,043`): realistic
+`A_inf = 9,068.8` (`rho = 18,870.6`), oracle `A_inf = 6,059.0` at 0.1%
+adoption (`rho = 28,244.5`), gap **1.50x** at 0.1%, 1.17x at 1%, 1.08x at 20%,
+1.00x at 100%. This replaces the provisional `f_S` column above for the current
+best estimate; the gamma column remains as the decoy-prior comparison. See
+`10-m1-report.md` for the consolidated M1 result and prior-sensitivity table.
+
 ## Honest caveats
 
 1. **Stand-in data:** mainnet ring-era output ages, not the FCMP stressnet chain.
