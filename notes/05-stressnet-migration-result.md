@@ -55,9 +55,13 @@ Oracle/realistic ratio: `4.09x` at 0.1% adoption, `3.21x` at 1%, `2.21x` at 5%,
   stressnet result is not a mainnet prediction; it is the first measurement on
   an actual FCMP++ chain.
 - The absolute floor is prior-driven. Replacing the gamma prior with a
-  provisional `f_S` moved the mainnet stand-in floor by ~7x. A validated
-  `f_S` (or a calibrated OSPEAD-style estimator) is the next step; the
-  oracle/realistic gap was robust to the prior in the mainnet stand-in run.
+  provisional `f_S` moved the mainnet stand-in floor by ~7x. A calibrated
+  OSPEAD-style `f_S` (BJR + Patra-Sen + parametric fit, MAP 23.57% vs OSPEAD
+  23.54%) is in `08-bjr-parametric-fit.md`: on stressnet it gives
+  `A_inf_real = 195`, `rho_real = 48,729`, and oracle/realistic ratio `2.47x`
+  at 0.1% adoption (vs `4.09x` under gamma). The calibrated-prior bracket is
+  in `results/rho_stressnet_fS_direct.csv`; the gamma table above is retained
+  for comparison.
 
 ## Caveats
 

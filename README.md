@@ -27,10 +27,13 @@ Public discussion:
   anchor by construction.
 - **Transition anonymity bracket.** Applying the effective-vs-nominal anonymity
   metric (Möser et al. 2018 / OSPEAD lens) to FCMP. On the beta stressnet
-  (`N_t = 9,489,138` outputs), with the wallet2 gamma prior, the realistic
-  guessing effective set is ~1,182 outputs (`rho ~ 8,026`); the upgrade-oracle
-  gap is ~4.1x at 0.1% adoption and collapses to ~1.10x at 20%. The absolute
-  floor is prior-driven; a validated `f_S` is the next milestone.
+  (`N_t = 9,489,139` outputs), with a locally calibrated `f_S` (BJR +
+  Patra-Sen + 2-component Beta fit; MAP 23.57% vs OSPEAD 23.54%), the realistic
+  guessing effective set is ~195 outputs (`rho ~ 48,729`); the upgrade-oracle
+  gap is ~2.47x at 0.1% adoption and collapses to ~1.20x at 20%. Under the
+  earlier wallet2 gamma stand-in the floor was ~1,182 outputs (`rho ~ 8,026`)
+  and the gap ~4.1x at 0.1%. The absolute floor remains prior-driven and
+  stressnet-specific.
 - **Stressnet cost measurements.** FCMP++ 2-in/2-out transaction ~8,765 B
   (~4.0x CLSAG+BP+), cold verification ~49 ms, wallet scan ~0.059 ms/tx.
 
@@ -53,6 +56,7 @@ Public discussion:
 - `notes/05-stressnet-migration-result.md` — stressnet `migration_rho` result
 - `notes/06-stressnet-wallet-live-experiment.md` — live wallet2 `reference_block` sharing / refresh
 - `notes/07-fs-calibration-status.md` — `f_S` calibration status and OSPEAD artifact request
+- `notes/08-bjr-parametric-fit.md` — BJR + Patra-Sen + parametric `f_S` calibration and calibrated stressnet bracket
 - `scripts/` — stdlib-only tools
 - `results/` — CSV and run outputs
 

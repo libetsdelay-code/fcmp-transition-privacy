@@ -47,3 +47,15 @@ prior-driven. The oracle/realistic gap was robust to the prior in the mainnet
 stand-in run (gamma vs provisional `f_S`: ~1.77x vs ~2.05x at 0.1% adoption,
 both collapsing within a few percent), but the absolute `A_inf` should be
 updated once the validated `f_S` is available.
+
+## Update (2026-12-28, later)
+
+Completed a local BJR (30k rings, K=4, two passes) + Patra-Sen + 2-component
+Beta parametric fit; the direct Patra-Sen + PAVA path preserves the heavy tail
+that the 30k BJR estimate clips. Calibrated MAP success is **23.573% /
+effective ring 4.242** vs OSPEAD's published **23.540% / 4.20**. The resulting
+stressnet bracket is `A_inf_real = 195`, `rho_real = 48,729` (vs gamma
+`1,182 / 8,026`), with oracle/realistic ratio `2.47x` at 0.1% adoption. Details,
+caveats, and files: `08-bjr-parametric-fit.md` and
+`results/rho_stressnet_fS_direct.csv`. OSPEAD issue #2 remains open; the
+aggregate `f_S` artifact is still not available from the OSPEAD repo.
