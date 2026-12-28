@@ -22,7 +22,11 @@ Public discussion:
   prevalence or distinguish real independent actors. In a 35,267-tx stressnet
   window, one shared anchor links 4,096 txs over 90 blocks; 19.4% of txs have
   G>2 from batch broadcast spread, while only 0.17% start with an anchor >2
-  blocks stale.
+  blocks stale. Replaying anchor policies: re-anchoring each tx at broadcast
+  eliminates cross-block shared-`R` clusters (largest 4,096 → 205 per block
+  cohort; 0% cross-block), while jitter fragments the largest batch but creates
+  pervasive cross-block collisions; capping reuse at K txs caps the largest
+  linked chunk at K.
 - **Wallet refresh behavior.** `wallet-rpc` defaults to a 20 s auto-refresh,
   `wallet-cli` to 90 s; the transaction builder uses the cached tree tip.
   Simulation: default intervals alone rarely cluster ordinary low-rate sends,
@@ -63,6 +67,7 @@ Public discussion:
 - `notes/08-bjr-parametric-fit.md` — BJR + Patra-Sen + parametric `f_S` calibration and calibrated stressnet bracket
 - `notes/09-large-g-measurement.md` — 35,267-tx `reference_block`/`G` measurement and batch decomposition
 - `notes/10-m1-report.md` — consolidated M1 report: calibrated `f_S`, stressnet/mainnet brackets, prior sensitivity, G measurement
+- `notes/11-anchor-policy-mitigation.md` — anchor-policy mitigation replay and wallet guidance
 - `scripts/` — stdlib-only tools
 - `results/` — CSV and run outputs
 

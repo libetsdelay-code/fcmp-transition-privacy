@@ -96,3 +96,4 @@ spread.
 - `results/g_dist.csv` — earlier 893-tx sample
 - `scripts/collect_g_large.py` — RPC collector for a block window
 - `scripts/analyze_g_large.py`, `scripts/analyze_g_decomp.py` — G/cluster analysis
+- `notes/11-anchor-policy-mitigation.md` — mitigation replay on this dataset
