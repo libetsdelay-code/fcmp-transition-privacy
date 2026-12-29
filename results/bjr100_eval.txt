@@ -1,0 +1,3 @@
+raw   : attack=57.591% eff_ring=1.74
+beta  : attack=14.440% eff_ring=6.93
+beta2 : attack=22.527% eff_ring=4.44

@@ -77,9 +77,35 @@ rho 8,025.8), the calibrated prior makes the realistic floor ~6.1x stronger
   open.
 - Stressnet is dominated by one spam actor; not a mainnet prediction.
 
+## 100k BJR + bootstrap uncertainty (2026-12-29)
+
+Re-ran two-pass BJR on all **100,002** transformed rings (`K=4`, `II=10`, 8
+workers), then ran 16 100k-row bootstrap replicates (7h queue, all completed):
+
+- BJR100k mixing: `0.96043 / 0.03517 / 0.00168 / 0.00012` (selected 0.96043).
+- BJR100k raw Patra-Sen MAP: **57.591%**; Beta2 fit: **22.527% / effective
+  ring 4.44** (BJR30 Beta2: 22.685%).
+- 16 bootstrap replicates, Beta2 fit:
+  - attack success **22.93% ± 0.65** (median 22.94, range 21.91–24.06);
+  - effective ring **4.36 ± 0.12** (range 4.16–4.56);
+  - raw Patra-Sen attack 58.08% ± 1.55.
+- Bootstrap mixing2: component 1 `0.9586 ± 0.0052`, component 3 `0.0361 ±
+  0.0018`.
+
+**The tail clipping is a BJR-model/procedure bias, not 30k-ring sampling
+noise:** BJR100k Beta2 still has only `0.014%` mass at `s>0.8` (and ~0 at
+`s>0.9`), vs `16.7%` for the direct Patra-Sen + Beta2 fit. The BJR bootstrap
+distribution (22.93% ± 0.65) does contain OSPEAD's 23.54% (~0.9 sd above mean),
+so it is consistent with the gate but biased low; the direct fit (23.573%) is
+the better calibration. BJR's tail remains sensitive to its component
+assumption / regularization even with 100k rings.
+
 ## Files
 
 - `results/patra_sen_second30.csv`, `results/mixing30.csv` — BJR30 output
+- `results/patra_sen_second100.csv`, `results/mixing100.csv`,
+  `results/fs_smooth_curves100.csv`, `results/bjr100_eval.txt` — BJR100k output
+- `results/boot_eval.csv`, `results/bjr_bootstrap_summary.json` — 16 bootstrap replicates
 - `results/direct_pava.csv` — direct Patra-Sen PAVA CDF on `s` grid
 - `results/fs_direct_smooth.csv` — PAVA raw + Beta2 smoothed CDF
 - `results/fS_age_blocks_direct.csv` — age-block PMF used by `migration_rho.py`

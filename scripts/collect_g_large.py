@@ -8,24 +8,34 @@ def post_json(method, params=None, timeout=60):
         p['params'] = params
     req = urllib.request.Request(BASE + '/json_rpc', data=json.dumps(p).encode(),
                                  headers={'Content-Type': 'application/json'})
+    last = None
     for attempt in range(3):
         try:
-            return json.loads(urllib.request.urlopen(req, timeout=timeout).read().decode())
+            resp = json.loads(urllib.request.urlopen(req, timeout=timeout).read().decode())
+            if 'result' in resp:
+                return resp
+            last = resp
         except Exception as e:
-            if attempt == 2:
-                raise
-            time.sleep(1)
+            last = e
+        if attempt == 2:
+            raise RuntimeError(f'RPC {method} failed: {last}')
+        time.sleep(1 + attempt)
 
 def post_rest(path, payload, timeout=120):
     req = urllib.request.Request(BASE + path, data=json.dumps(payload).encode(),
                                  headers={'Content-Type': 'application/json'})
+    last = None
     for attempt in range(3):
         try:
-            return json.loads(urllib.request.urlopen(req, timeout=timeout).read().decode())
+            resp = json.loads(urllib.request.urlopen(req, timeout=timeout).read().decode())
+            if resp.get('status') == 'OK' or 'txs_as_json' in resp:
+                return resp
+            last = resp
         except Exception as e:
-            if attempt == 2:
-                raise
-            time.sleep(1)
+            last = e
+        if attempt == 2:
+            raise RuntimeError(f'REST {path} failed: {last}')
+        time.sleep(1 + attempt)
 
 START = int(sys.argv[1]) if len(sys.argv) > 1 else 3105500
 END = int(sys.argv[2]) if len(sys.argv) > 2 else 3107000

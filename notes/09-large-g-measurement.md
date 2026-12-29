@@ -88,11 +88,44 @@ spread.
   Mainnet mixed traffic may have different batch prevalence and anchor
   diversity.
 
+## Full post-fork collection (2026-12-29)
+
+Collected all FCMP++ transactions in heights `3,102,820–3,156,607`:
+**762,381 txs** across **8,590 blocks** (tx `T` range `3,102,820–3,154,719`;
+all `n_tree_layers=5`).
+
+- Shapes: 1-in/2-out 558,618 (73.3%), 2-in/2-out 177,420 (23.3%),
+  2-in/16-out 15,398 (2.0%), 1-in/16-out 7,785, 8-in/16-out 1,226,
+  128-in/16-out 1,219.
+- `G`: min 1, max **2,010**, mean 4.88, median 2; p90=9, p95=14, p99=31,
+  p99.9=315. `G=1` 48.5%, `G=2` 19.6%.
+- 8,188 distinct anchors. Decomposition:
+  - `G<=2`: 518,954 txs (68.07%);
+  - `G>2` from `minG=1` broadcast spread: 169,476 (22.23%);
+  - `G>2` from `minG=2`: 41,446 (5.44%);
+  - `G>2` from `minG>2` (initially stale anchor): 32,505 (**4.26%**).
+  - 420 clusters have `minG>2`; 7,768 have `minG<=2`.
+  - 251 long-span (`span>=10`, `n>=10`, `minG=1`) clusters cover **277,610
+    txs (36.41%)**.
+- Top clusters are early 1-in/2-out spam batches:
+  - `R=3,103,723`: 11,004 txs, 27 blocks, span 40, all 1-in/2-out;
+  - `R=3,103,828`: 7,161 txs, 16 blocks;
+  - `R=3,103,659`: 6,979 txs, 6 blocks;
+  - the earlier `R=3,105,584` 2-in/16-out cluster (4,096 txs) is 9th.
+- 8,590 blocks have mean 2.17 distinct anchors (median 2, max 56); 6,695
+  blocks have >=2 anchors.
+
+The full chain confirms the mechanism and adds the early-spam regime: large
+1-in/2-out batches dominate the top clusters, while `R=3,105,584` remains the
+largest 2-in/16-out batch. The full-dataset mitigation replay is in
+`11-anchor-policy-mitigation.md`.
+
 ## Files
 
 - `results/g_dist_large.csv.gz` — 35,267-tx raw rows
-- `results/g_clusters_large.csv` — per-`R` cluster summary (1,044 rows)
-- `results/g_large_summary.json` — aggregate counts/top clusters
+- `results/g_dist_full.csv.gz` — 762,381-tx raw rows
+- `results/g_clusters_large.csv`, `results/g_clusters_full.csv` — per-`R` cluster summaries
+- `results/g_large_summary.json`, `results/g_full_summary.json` — aggregate counts/top clusters
 - `results/g_dist.csv` — earlier 893-tx sample
 - `scripts/collect_g_large.py` — RPC collector for a block window
 - `scripts/analyze_g_large.py`, `scripts/analyze_g_decomp.py` — G/cluster analysis

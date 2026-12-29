@@ -123,6 +123,18 @@ Details: `09-large-g-measurement.md`. Complete window 3,105,500–3,107,000
 - The upgrade-oracle eligibility model ("youngest `a·N` outputs") is one model
   of post-upgrade receive behavior.
 
+## Post-M1 validation (2026-12-29)
+
+- BJR100k (`100,002` rings) + 16 bootstrap replicates: Beta2 MAP **22.93% ±
+  0.65** (range 21.91–24.06), effective ring 4.36 ± 0.12. BJR100k point:
+  22.527%; tail clipping persists (0.014% mass at `s>0.8` vs 16.7% direct), so
+  the direct fit (23.573%) remains the preferred calibration.
+- Full post-fork stressnet collection: **762,381 FCMP txs** / 8,590 blocks;
+  largest shared anchor `R=3,103,723` links 11,004 txs over 27 blocks (early
+  1-in/2-out spam); full mitigation replay confirms re-anchor at broadcast
+  eliminates cross-block shared-`R` clusters (0% vs 97.2% status quo). See
+  updated `08`, `09`, `11`.
+
 ## Files
 
 - `notes/08-bjr-parametric-fit.md` — calibration details and caveats

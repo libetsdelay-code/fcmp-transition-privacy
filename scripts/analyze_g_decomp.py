@@ -67,7 +67,7 @@ print('blocks',len(multi),'mean distinct R per block',round(statistics.mean(mult
 # write summary json
 import json
 summary={
- 'n_txs':len(rows),'n_blocks':len(block_R),'window':[3105500,3107000],
+ 'n_txs':len(rows),'n_blocks':len(block_R),'T_range':[min(r['T'] for r in rows), max(r['T'] for r in rows)],
  'G_counts':dict(collections.Counter(r['G'] for r in rows)),
  'G_categories':dict(cat),
  'clusters_total':len(clusters),

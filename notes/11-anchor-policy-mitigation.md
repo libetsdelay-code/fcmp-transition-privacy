@@ -91,9 +91,37 @@ Jitter worst-case over 20 seeds: largest cluster 193 (W=2), 144 (W=5), 100
 - Mainnet mixed traffic and multiple wallet implementations are still needed
   before claiming prevalence.
 
+## Full post-fork replay (762,381 txs)
+
+Re-running the same policies on the full `3,102,820–3,156,607` collection:
+
+| policy | anchors | largest cluster | largest cross-block | txs in cross-block `n>=10` | txs in long-span `n>=10` |
+|---|---:|---:|---:|---:|---:|
+| `status_quo` | 8,188 | 11,004 | 11,004 | 97.24% | 42.01% |
+| `reanchor_broadcast` | 8,590 | 1,361 | **0** | **0.0%** | **0.0%** |
+| `jitter_2` (mean) | 8,930.1 | 1,415.8 | 1,415.8 | 96.25% | 0.0% |
+| `jitter_5` (mean) | 9,073.6 | 1,435.8 | 1,435.8 | 99.23% | 0.0% |
+| `jitter_10` (mean) | 9,211.9 | 1,433.5 | 1,433.5 | 99.60% | 0.0% |
+| `jitter_20` (mean) | 9,410.5 | 1,421.6 | 1,421.6 | 99.68% | 98.56% |
+| `jitter_50` (mean) | 9,880.1 | 1,377.4 | 1,377.4 | 99.52% | 99.11% |
+| `cap_reuse_100` | 13,672 | 100 | 100 | 44.41% | 1.94% |
+| `cap_reuse_250` | 10,120 | 250 | 250 | 62.09% | 5.44% |
+| `cap_reuse_500` | 8,998 | 500 | 500 | 76.41% | 11.20% |
+| `cap_reuse_1000` | 8,468 | 1,000 | 1,000 | 89.14% | 21.60% |
+
+The largest full-chain batch is `R=3,103,723` (11,004 txs, 27 blocks, all
+1-in/2-out); the top early 1-in/2-out clusters dominate. Re-anchor at broadcast
+still eliminates every cross-block shared-`R` cluster; the largest remaining
+same-block public-tip cohort is 1,361 txs (early-spam block), and the top
+1-in/2-out batch splits into 27 block cohorts (largest 1,031 txs). Jitter
+again creates pervasive cross-block collisions; cap reuse K=100 caps the
+largest linked chunk at 100. Conclusions and wallet guidance are unchanged.
+
 ## Files
 
 - `scripts/mitigation_replay.py` — replay implementation
-- `results/mitigation_replay.csv` — aggregate policy results
-- `results/mitigation_replay_jitter_trials.csv` — 20 jitter trials per W
-- `results/mitigation_replay_summary.json` — same aggregate with trial spread
+- `results/mitigation_replay.csv` — 35k-window aggregate policy results
+- `results/mitigation_replay_jitter_trials.csv` — 20 jitter trials per W (35k)
+- `results/mitigation_replay_summary.json` — 35k aggregate with trial spread
+- `results/mitigation_full.csv`, `results/mitigation_full_summary.json`,
+  `results/mitigation_full_trials.csv` — full 762k-tx replay
