@@ -54,18 +54,58 @@ not be treated as a time-stable `f_S`.
   `A_inf=9,069` absolute floors remain provisional/prior-driven; do not claim
   a time-validated `f_S` yet.
 
+## 100k-ring follow-up (2026-12-30)
+
+Collected 100k rings per window for the four windows (`w3750`, `w3550`,
+`w3350`, `w3150`) and ran both direct Patra-Sen + Beta2 and two-pass BJR
+(`K=4, II=10`) + Patra-Sen + Beta2 per window.
+
+| window | direct Beta2 MAP | direct tail `>0.8` | BJR Beta2 MAP | BJR tail `>0.8` | BJR mixing note |
+|---|---:|---:|---:|---:|---|
+| recent100k | **23.573%** | 16.7% | 22.527% (BJR100k) | 0.014% | standard |
+| w3750 | **40.389%** | 38.8% | **56.719%** | 15.35% | 4th component 2.9% |
+| w3550 | **17.012%** | 7.4% | **37.585%** | 6.56% | 4th component -0.36% |
+| w3350 | **27.905%** | 2.3% | **40.843%** | 0.00% | 4th component -0.26% |
+| w3150 | **18.179%** | 27.9% | **21.019%** | 19.29% | BJR selected component 4 (0.817) |
+
+Findings:
+
+- **The variation is not 30k sampling noise:** w3750 direct Beta2 is stable
+  from 30k to 100k (`40.338% -> 40.389%`), and the other 100k windows still
+  spread 17.0–40.4%.
+- **BJR and direct disagree substantially on every window:** +16.3 pp
+  (w3750), +20.6 pp (w3550), +12.9 pp (w3350), +2.8 pp (w3150). Tail mass
+  also differs sharply (e.g. w3350 2.3% direct vs 0% BJR; w3750 38.8% vs
+  15.4%).
+- **BJR component fits are unstable:** negative fourth mixing components on
+  w3550/w3350, a 2.9% fourth component on w3750, and w3150 selects a different
+  component (0.817) as dominant.
+- **Direct Beta2 fits are poor on two windows:** SSE 3.46 (w3550) and 3.51
+  (w3350) vs 0.33–1.52 on others; the Beta2 smoothing is not a robust
+  time-series estimator at this shape.
+- **Conclusion:** the single-window 23.573% match to OSPEAD is not
+  time-validated. Both direct and BJR estimates vary strongly across mainnet
+  windows; the stressnet A_inf=195 and mainnet stand-in A_inf=9,069 absolute
+  floors remain provisional/prior-driven.
+
 ## Next work
 
-- Collect 100k rings per window (same size as the recent sample) for at least
-  3–4 windows; 30k is insufficient for stable Beta2 smoothing.
-- Run BJR + Patra-Sen per window (or obtain OSPEAD's aggregate artifact) to
-  separate real temporal variation from nonstandard-decoy components.
-- Keep OSPEAD issue #2 open for the aggregate `nonparametric-real-spend.qs`.
+- Obtain OSPEAD's aggregate artifact or a weekly methodology reference; this
+  is the cleanest way to separate real temporal variation from decoy-model
+  components.
+- Use a more robust monotone/parametric estimator than 2-component Beta on
+  noisy PAVA, and investigate why BJR component mixing is unstable across
+  windows (nonstandard decoy wallets? output-distribution changes?).
+- Do not treat any single-window f_S as time-valid for absolute anonymity
+  claims.
 
 ## Files
 
-- `results/multi_window_validation.csv` — summary table
-- `results/direct_pava_w3750.csv`, `w3550`, `w3350`, `w3150` — PAVA CDFs
+- `results/multi_window_validation.csv` — 30k summary table
+- `results/multi_window_validation_100k.csv` — 100k direct/BJR summary table
+- `results/direct_pava_w3750.csv`, `w3550`, `w3350`, `w3150` — 30k PAVA CDFs
+- `results/direct_pava_w*_100k.csv` — 100k PAVA CDFs
+- `results/fs_smooth_w*_bjr100k.csv` — 100k BJR curves
 - `scripts/ring_age_fast.py` — fast extractor (rct-offset bisect)
 - `scripts/window_direct.py` — per-window direct Patra-Sen/PAVA
 - `scripts/fit_window.R`, `scripts/eval_window.py` — Beta2 fit and MAP eval

@@ -133,10 +133,11 @@ Read:
   the direct Patra-Sen + Beta2 fit (23.573%, 16.7% tail `s>0.8`) remains the
   preferred calibration for the recent 100k window.
 
-**Important multi-window caveat (2026-12-30):** a preliminary 4-window test
-(30k rings each) gives Beta2 MAP 10.8–40.3% and `tail>0.8` 0.85–36.9%, with
-two poor Beta2 fits. The single-window 23.57% match to OSPEAD is therefore not
-yet time-validated; see `14-multiwindow-validation.md`.
+**Important multi-window caveat (2026-12-30):** 30k-window tests gave Beta2
+MAP 10.8–40.3% and `tail>0.8` 0.85–36.9%; the 100k follow-up gives direct
+Beta2 MAP 17.0–40.4% and tail 2.3–38.8% (BJR Beta2 21.0–56.7%, with unstable
+mixing). The single-window 23.57% match to OSPEAD is therefore not yet
+time-validated; see `14-multiwindow-validation.md`.
 
 ## Files
 

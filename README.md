@@ -51,9 +51,10 @@ Public discussion:
   consistent with OSPEAD 23.54% but still low because BJR clips the tail; the
   direct fit remains preferred (23.573%). BJR K/II sensitivity spans 15.6–30.2%
   (K=4 II variants 21.0–24.1%); high K/II gives negative mixing and K4 II5
-  matches the MAP gate only by still clipping the tail. **Caveat:** preliminary
-  4-window validation (30k rings each) gives Beta2 MAP 10.8–40.3% and
-  `tail>0.8` 0.85–36.9%; single-window calibration is not yet time-validated.
+  matches the MAP gate only by still clipping the tail. **Caveat:** 30k-window
+  validation gave Beta2 MAP 10.8–40.3%; 100k-window follow-up gives direct
+  Beta2 MAP 17.0–40.4% and BJR Beta2 21.0–56.7% with unstable mixing;
+  single-window calibration is not yet time-validated.
 - **Stressnet cost measurements.** FCMP++ 2-in/2-out transaction ~8,765 B
   (~4.0x CLSAG+BP+), cold verification ~49 ms, wallet scan ~0.059 ms/tx.
 
