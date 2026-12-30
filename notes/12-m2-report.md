@@ -101,6 +101,7 @@ Detailed replay: `11-anchor-policy-mitigation.md`; full 762k-tx results in
 - `notes/06-stressnet-wallet-live-experiment.md` — live wallet2 experiment
 - `notes/09-large-g-measurement.md` — 35k-window + 762k full post-fork G data
 - `notes/11-anchor-policy-mitigation.md` — anchor-policy replay + guidance
+- `notes/13-wallet2-mitigation-proposal.md` — concrete wallet2 code-path mitigation proposal
 - `scripts/wallet_refresh_sim.py`, `scripts/collect_g_large.py`,
   `scripts/analyze_g_large.py`, `scripts/analyze_g_decomp.py`,
   `scripts/mitigation_replay.py`

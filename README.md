@@ -76,6 +76,7 @@ Public discussion:
 - `notes/10-m1-report.md` — consolidated M1 report: calibrated `f_S`, stressnet/mainnet brackets, prior sensitivity, G measurement
 - `notes/11-anchor-policy-mitigation.md` — anchor-policy mitigation replay and wallet guidance
 - `notes/12-m2-report.md` — consolidated M2 report: wallet refresh, live experiment, mitigation, wallet guidance
+- `notes/13-wallet2-mitigation-proposal.md` — concrete wallet2 fresh-anchor-per-tx mitigation proposal
 - `scripts/` — stdlib-only tools
 - `results/` — CSV and run outputs
 
