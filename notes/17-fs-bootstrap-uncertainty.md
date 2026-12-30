@@ -76,8 +76,9 @@ Variance decomposition across the 5 windows:
   - The earlier `A_inf=195` / `9,069` numbers were based on the mismatched
     recent decoy and must be treated as invalid/provisional; report a range
     across windows, not a single floor.
-- Mainnet bracket propagation for the extreme windows is pending/being run;
-  absolute mainnet floors remain provisional.
+- Smoothed-PAVA propagation to both networks is in
+  `18-smooth-pava-range.md`: stressnet `A_inf` 45.8–2,089.5, mainnet stand-in
+  4,525–49,628 across the five windows; absolute floors remain provisional.
 
 ## Files
 

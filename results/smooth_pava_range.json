@@ -1,0 +1,76 @@
+{
+  "stressnet": {
+    "recent100k": {
+      "A_inf_realistic": 2089.5,
+      "rho_realistic": 4541.3439,
+      "A_inf_oracle_0.001": 343.2,
+      "rho_oracle_0.001": 27648.7076,
+      "oracle_gap_0.001": 6.09
+    },
+    "w3750": {
+      "A_inf_realistic": 428.4,
+      "rho_realistic": 22151.2799,
+      "A_inf_oracle_0.001": 54.0,
+      "rho_oracle_0.001": 175749.4209,
+      "oracle_gap_0.001": 7.93
+    },
+    "w3550": {
+      "A_inf_realistic": 152.6,
+      "rho_realistic": 62188.8379,
+      "A_inf_oracle_0.001": 69.3,
+      "rho_oracle_0.001": 136862.0337,
+      "oracle_gap_0.001": 2.2
+    },
+    "w3350": {
+      "A_inf_realistic": 45.8,
+      "rho_realistic": 207183.6834,
+      "A_inf_oracle_0.001": 41.0,
+      "rho_oracle_0.001": 231323.9997,
+      "oracle_gap_0.001": 1.12
+    },
+    "w3150": {
+      "A_inf_realistic": 257.4,
+      "rho_realistic": 36866.8517,
+      "A_inf_oracle_0.001": 65.2,
+      "rho_oracle_0.001": 145432.4961,
+      "oracle_gap_0.001": 3.95
+    }
+  },
+  "mainnet": {
+    "recent100k": {
+      "A_inf_realistic": 49628.2,
+      "rho_realistic": 3451.1878,
+      "A_inf_oracle_0.001": 21787.4,
+      "rho_oracle_0.001": 7861.2626,
+      "oracle_gap_0.001": 2.28
+    },
+    "w3750": {
+      "A_inf_realistic": 9802.2,
+      "rho_realistic": 17473.1604,
+      "A_inf_oracle_0.001": 5668.3,
+      "rho_oracle_0.001": 30216.7133,
+      "oracle_gap_0.001": 1.73
+    },
+    "w3550": {
+      "A_inf_realistic": 8308.9,
+      "rho_realistic": 20613.6045,
+      "A_inf_oracle_0.001": 7005.2,
+      "rho_oracle_0.001": 24449.8661,
+      "oracle_gap_0.001": 1.19
+    },
+    "w3350": {
+      "A_inf_realistic": 4524.6,
+      "rho_realistic": 37854.2417,
+      "A_inf_oracle_0.001": 3793.4,
+      "rho_oracle_0.001": 45151.3186,
+      "oracle_gap_0.001": 1.19
+    },
+    "w3150": {
+      "A_inf_realistic": 8972.8,
+      "rho_realistic": 19088.3064,
+      "A_inf_oracle_0.001": 5533.4,
+      "rho_oracle_0.001": 30953.1747,
+      "oracle_gap_0.001": 1.62
+    }
+  }
+}

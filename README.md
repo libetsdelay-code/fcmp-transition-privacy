@@ -53,8 +53,11 @@ Public discussion:
   correct 100k windows, the stressnet realistic `A_inf` range is **55–326**
   (`rho` 29,094–172,375), with oracle gap **1.35x–9.30x** at 0.1% adoption.
   Under the gamma stand-in the floor is 1,182 (`rho` 8,026), gap ~4.1x at 0.1%.
-  Absolute floors remain prior-driven, window-dependent, and provisional;
-  mainnet propagation is pending. Do not report a single validated floor.
+  Smoothed-PAVA propagation gives stressnet `A_inf` **45.8–2,089.5** and
+  mainnet ring-era stand-in **4,525–49,628** across the five windows, with
+  oracle gaps 1.12–7.93x / 1.19–2.28x at 0.1%. Absolute floors remain
+  prior-driven, window-dependent, and provisional; do not report a single
+  validated floor.
 - **Stressnet cost measurements.** FCMP++ 2-in/2-out transaction ~8,765 B
   (~4.0x CLSAG+BP+), cold verification ~49 ms, wallet scan ~0.059 ms/tx.
 
@@ -87,6 +90,7 @@ Public discussion:
 - `notes/15-actor-mempool-caveat.md` — correction: actor attribution, mempool dwell, mitigation caveats
 - `notes/16-mempool-fee-test.md` — fee / slow-block / full-block test of shared-anchor spans
 - `notes/17-fs-bootstrap-uncertainty.md` — bootstrap within/between-window variance + decoy-tip bug correction
+- `notes/18-smooth-pava-range.md` — smoothed-PAVA stressnet/mainnet bracket ranges
 - `scripts/` — stdlib-only tools
 - `results/` — CSV and run outputs
 
