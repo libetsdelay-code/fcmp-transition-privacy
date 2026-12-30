@@ -80,6 +80,17 @@ Variance decomposition across the 5 windows:
   `18-smooth-pava-range.md`: stressnet `A_inf` 45.8–2,089.5, mainnet stand-in
   4,525–49,628 across the five windows; absolute floors remain provisional.
 
+## OSPEAD artifact search (2026-12-30)
+
+- Checked the `Rucknium/OSPEAD` repository tree, releases, docs, and
+  supplementary links: no aggregate `nonparametric-real-spend.qs` / Monero
+  real-spend artifact is committed; releases contain only PDFs/plan assets.
+- The supplementary-data URL from the README is not reachable; issue #2
+  remains open.
+- Therefore no external anchor is currently available; the window-dependent
+  smoothed-PAVA range in `18-smooth-pava-range.md` is the best defensible
+  statement, and no single absolute anonymity floor should be published.
+
 ## Files
 
 - `results/bootstrap_uncertainty.json` — bootstrap stats + variance decomposition + stressnet range
