@@ -4,9 +4,10 @@
 **Goal:** test whether the single-window direct Patra-Sen + Beta2 calibration
 (`23.573% / 4.242` on the 100k-ring recent window) is stable across mainnet
 windows.
-**Status:** preliminary / negative result — 30k-ring windows show large
-variation and unstable Beta2 smoothing; the single-window calibration should
-not be treated as a time-stable `f_S`.
+**Status:** negative / variance result — 30k windows showed large variation;
+the 100k follow-up below confirms direct Beta2 MAP 17.0–40.4% and BJR 21.0–56.7%
+across windows. The single-window calibration should not be treated as a
+time-stable `f_S`.
 
 ## Method
 
@@ -107,5 +108,7 @@ Findings:
 - `results/direct_pava_w*_100k.csv` — 100k PAVA CDFs
 - `results/fs_smooth_w*_bjr100k.csv` — 100k BJR curves
 - `scripts/ring_age_fast.py` — fast extractor (rct-offset bisect)
-- `scripts/window_direct.py` — per-window direct Patra-Sen/PAVA
+- `scripts/window_direct.py`, `scripts/window_prep.py` — per-window direct Patra-Sen/PAVA and BJR input prep
+- `scripts/run_windows100k.sh`, `scripts/run_bjr_window.R`,
+  `scripts/run_window_bjr_queue.sh` — 100k extraction/BJR pipeline
 - `scripts/fit_window.R`, `scripts/eval_window.py` — Beta2 fit and MAP eval
