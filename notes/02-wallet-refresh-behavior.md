@@ -83,5 +83,6 @@ Same-wallet cluster size (deterministic 120 s blocks):
 ## Open questions
 
 - Multi-wallet stressnet measurements are needed to see how independent
-  implementations behave; the current stressnet is dominated by one spam tool.
+  implementations behave; the current stressnet has spam-like traffic with
+  unverified actor attribution.
 - Mainnet measurement is only possible after FCMP++ activates.

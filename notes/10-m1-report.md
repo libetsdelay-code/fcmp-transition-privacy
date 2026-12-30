@@ -26,9 +26,9 @@ stressnet, and the large-sample `reference_block`/`G` measurement.
   **1.50x** at 0.1% adoption (vs `37,131 / 4,602` and `1.77x` under gamma).
 - **`reference_block`/`G`.** Complete 1,501-block window with **35,267 FCMP++
   txs**: 64.8% `G=1`, 15.4% `G=2`, 14.0% `G>13`; only **0.17%** start >2 blocks
-  stale, while **19.4%** have `G>2` from batch broadcast spread of a reused
-  snapshot. One shared anchor links **4,096 txs over 90 blocks** (all
-  2-in/16-out).
+  stale, while **19.4%** have `G>2` from mempool/mining spread of a reused
+  snapshot (actor attribution unverified). One shared anchor links **4,096
+  txs over 90 blocks** (all 2-in/16-out).
 
 ## 1. Calibrated `f_S`
 
@@ -104,7 +104,8 @@ Details: `09-large-g-measurement.md`. Complete window 3,105,500–3,107,000
   `G=3–13` 5.84%, `G>13` 13.95%.
 - Shared-`R` clusters: 1,044 anchors; 903 have `minG=1`, 131 `minG=2`, 10
   `minG>2`. Only **0.17%** of txs start >2 blocks stale (`minG>2`); **19.4%**
-  have `G>2` from a `minG=1` cluster's broadcast spread.
+  have `G>2` from a `minG=1` cluster's mempool/mining spread (not proof of
+  batch broadcast).
 - Top clusters: `R=3,105,584` links 4,096 txs over 90 blocks (all 2-in/16-out,
   extra_len 525); `R=3,106,033` links 2,062 over 77 blocks; `R=3,106,267`
   links 239 over 18 blocks. Top three long-span clusters cover 18.1% of the
@@ -114,8 +115,9 @@ Details: `09-large-g-measurement.md`. Complete window 3,105,500–3,107,000
 
 ## 5. Caveats
 
-- Single stressnet window dominated by the spam/stress tool; no independent
-  actor or mainnet-prevalence claim.
+- Single stressnet window with spam-like traffic; actor attribution is
+  unverified; no independent-actor or mainnet-prevalence claim. Shared `R` can
+  also arise from slow blocks/full mempool/fee ordering.
 - `f_S` calibration uses a single 2-day mainnet window; tail uncertainty
   remains and drives the absolute floor.
 - Min-entropy `A_inf` is one metric; Shannon / OSPEAD effective-ring will

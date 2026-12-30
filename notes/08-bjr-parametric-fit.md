@@ -75,7 +75,7 @@ rho 8,025.8), the calibrated prior makes the realistic floor ~6.1x stronger
   OSPEAD MAP baseline and observed ring-age quantiles, not an independently
   validated `f_S` artifact. OSPEAD issue #2 for the aggregate artifact remains
   open.
-- Stressnet is dominated by one spam actor; not a mainnet prediction.
+- Stressnet has spam-like traffic with unverified actor attribution; not a mainnet prediction.
 
 ## 100k BJR + bootstrap uncertainty (2026-12-29)
 

@@ -4,7 +4,15 @@
 **Data:** 35,267-tx stressnet window from `09-large-g-measurement.md`
 (heights `3,105,500–3,107,000`, complete block coverage).
 **Question:** which wallet-level `reference_block` policy breaks the shared-anchor
-batch linkage, and what does each policy cost?
+cluster linkage, and what does each policy cost?
+
+> **Correction (2026-12-30):** the `reanchor_broadcast` replay uses `R'=T-1`,
+> which assumes zero mempool dwell/immediate inclusion. Under congestion,
+> independent txs still share the public tip and can wait many blocks; the
+> 0% result is an **idealized upper bound**, not a validated per-tx fix.
+> Per-tx tree refresh/proof rebuild is expensive and is **not** a default
+> recommendation; target batch/offline workflows with capped reuse/session
+> refresh. Actor attribution is unverified. See `15-actor-mempool-caveat.md`.
 
 ## Policies
 
@@ -41,12 +49,12 @@ Jitter worst-case over 20 seeds: largest cluster 193 (W=2), 144 (W=5), 100
 
 ## Reading
 
-- **Re-anchor at broadcast is the clean mitigation in this replay.** It gives
-  every tx the current tip (`R'=T-1`): no shared anchor spans blocks, so the
-  cross-block shared-`R` batch signal is zero. The largest remaining cluster is
-  a same-block public-tip cohort (323 txs; largest fragment of the top batch
-  205), which is shared by all txs in that block and is not a stale/batch
-  identifier. It also uses the freshest anchor, so it does not shrink `N_t`.
+- **In this idealized replay, re-anchor at broadcast removes cross-block
+  clusters.** It assigns every tx the tip of its mining block (`R'=T-1`), so
+  no shared anchor spans blocks. The largest remaining cluster is a same-block
+  public-tip cohort (323 txs), shared by all txs in that block. **This assumes
+  zero mempool dwell and is an upper bound**, not a validated fix under
+  congestion; actor attribution is also unverified.
 - **Jitter alone is not a clean fix.** It fragments the 4,096-tx batch into
   ~100 anchors (largest fragment ~81 at W=10), but independent jitter creates
   pervasive cross-block anchor collisions: 98.9% of txs are in cross-block
@@ -64,28 +72,32 @@ Jitter worst-case over 20 seeds: largest cluster 193 (W=2), 144 (W=5), 100
 - **Same-block tip bursts are separate.** `R'=T-1` clusters are public-tip
   cohorts (max 323 txs in this window), not evidence of a shared stale batch.
 
-## Recommendation for wallet/offline workflows
+## Candidate mitigation for batch/offline workflows
 
-1. **Re-anchor each transaction to the current synced tip at broadcast time**
-   (or refresh the tree cache before building/broadcasting each tx). This is
-   already the behavior of a tip-tracking hot wallet for single sends; extend
-   it to batch and offline/cold-signing workflows.
-2. If a batch builder cannot refresh per tx, **cap reuse** (refresh every K
-   txs, small K) and avoid reusing one snapshot across many blocks.
-3. Do not rely on anchor jitter alone; it fragments the largest batch but
-   introduces cross-block anchor collisions. Evaluate any randomized scheme on
-   mixed traffic first.
-4. For offline/cold signing, provide a fresh synced snapshot per tx (or a
-   small capped batch) from the online side rather than one snapshot for a
-   large batch.
+1. **Do not force per-tx tree refresh/proof rebuild as a universal default.**
+   Ordinary hot wallets already have 20 s/90 s refresh defaults, and forcing a
+   refresh before every tx is expensive, adds latency, and complicates offline
+   signing. The evidence does not establish a benefit for ordinary low-rate
+   users.
+2. **Target batch/exchange/offline workflows:**
+   - cap snapshot reuse at K txs and refresh at batch/session boundaries;
+   - for offline/cold signing, provide a fresh snapshot per signing session or
+     small capped batch, not one snapshot for a large batch;
+   - avoid reusing one snapshot across many blocks.
+3. **Treat `R'=T-1` as an idealized upper bound.** It assumes zero mempool
+   dwell; under congestion, independent txs still share the public tip and can
+   wait many blocks. Evaluate any change with a mempool-aware replay first.
+4. **Do not rely on anchor jitter alone.** It fragments the largest cluster but
+   creates pervasive cross-block collisions.
 
 ## Caveats
 
 - Replay uses mined block `T` as the broadcast-time proxy; actual mempool entry
   times are not available from chain data. `R'=T-1` is an ideal re-anchor, not
-  a measurement of a wallet implementation.
-- Stressnet window is dominated by one spam/stress tool; same-block public-tip
-  clusters are not independent-actor evidence.
+  a measurement of a wallet implementation under a full mempool.
+- Stressnet has spam-like traffic; **actor attribution is unverified**.
+  Same-block public-tip clusters are not independent-actor evidence; shared
+  `R` can also come from slow blocks, full mempool, or fee ordering.
 - Jitter simulation is independent per tx (20 seeds) and cap chunking is by
   mining order; these are policy models, not measured wallet builds.
 - Mainnet mixed traffic and multiple wallet implementations are still needed

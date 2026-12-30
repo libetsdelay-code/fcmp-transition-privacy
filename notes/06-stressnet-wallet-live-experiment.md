@@ -36,7 +36,7 @@ transaction (FCMP++ `rctSigPrunable`).
   refresh defaults are simulated in `02-wallet-refresh-behavior.md`; on the
   live static chain the anchor only changes when a new block is mined and the
   wallet refreshes.
-- Stressnet chain activity is single-actor spam dominated; these results
+- Stressnet chain activity is spam-like; actor attribution is unverified; these results
   demonstrate the mechanism, not prevalence.
 
 Raw outputs: `results/wallet_refresh_live_results.txt`,

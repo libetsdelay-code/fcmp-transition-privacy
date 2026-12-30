@@ -5,6 +5,13 @@
 analysis, live stressnet wallet2 behavior, large-sample `reference_block`/`G`
 measurements, mitigation replay, and wallet guidance.
 
+> **Correction (2026-12-30):** actor attribution is not confirmed; shared `R`
+> can come from independent txs built at the same public tip or waiting through
+> slow blocks/full mempool/fee queue. “Broadcast spread” is **mempool/mining
+> spread**. The `R'=T-1` replay is an idealized zero-dwell upper bound; per-tx
+> refresh/rebuild is not a default recommendation. See
+> `15-actor-mempool-caveat.md`.
+
 ## Summary
 
 - **Code path.** `wallet-rpc` auto-refreshes every 20 s, `wallet-cli` every
@@ -17,25 +24,25 @@ measurements, mitigation replay, and wallet guidance.
   cluster low-rate sends (at 1 tx/day, two consecutive sends inside one 20 s /
   90 s refresh window is ~0.023% / ~0.104%). Single-tx `G=1` is 92.06% / 70.31%
   for 20 s / 90 s refresh.
-- **Batch/offline workflows.** The residual risk is structural: batch
-  withdrawals, pre-building, exchange sends, and offline/cold signing build
-  multiple txs against one cached snapshot regardless of refresh interval. Live
-  wallet2 experiment: sequential `transfer` calls and `transfer_split` built
-  between refreshes all shared `reference_block=3,156,606`; after a block and
-  refresh, they all moved to `3,156,607`.
+- **Batch/offline workflows.** The residual risk is structural for workflows
+  that build many txs against one cached snapshot regardless of refresh
+  interval. Live wallet2 experiment: sequential `transfer` calls and
+  `transfer_split` built between refreshes all shared
+  `reference_block=3,156,606`; after a block and refresh, they moved to
+  `3,156,607`.
 - **Measured stressnet clusters.** In the full post-fork collection (762,381
   FCMP txs, 8,590 blocks), the largest shared anchor `R=3,103,723` links
-  **11,004 txs over 27 blocks** (all 1-in/2-out early spam); the largest
-  2-in/16-out batch `R=3,105,584` links **4,096 txs over 90 blocks**. 4.26% of
-  txs start with an anchor >2 blocks stale; 22.2% have `G>2` from batch
-  broadcast spread.
-- **Mitigation replay.** Re-anchoring each tx to the current synced tip at
-  broadcast (`R'=T-1`) eliminates cross-block shared-`R` clusters: **0%** vs
-  **97.2%** status quo in the full dataset. The largest remaining same-block
-  public-tip cohort is 1,361 txs; the top 2-in/16-out batch splits into 90 block
-  cohorts (largest 205). Anchor jitter fragments the largest batch but creates
-  pervasive cross-block collisions (96–99.7% of txs); it is not a clean fix
-  alone. Capping reuse at K txs caps the largest linked chunk at K.
+  **11,004 txs over 27 blocks** (all 1-in/2-out). Actor attribution is
+  unverified: shared `R` can also arise from independent txs built at the same
+  public tip and waiting through slow blocks/full mempool/fee ordering. 4.26%
+  of txs start with an anchor >2 blocks stale; 22.2% have `G>2` from
+  mempool/mining spread.
+- **Mitigation replay (idealized).** Under `R'=T-1` (zero mempool dwell),
+  cross-block clusters drop from 97.2% to **0%**; largest remaining same-block
+  public-tip cohort is 1,361 txs. This is an upper bound, not a validated fix
+  under congestion. Jitter fragments the largest cluster but creates pervasive
+  cross-block collisions (96–99.7% of txs); capping reuse at K txs caps the
+  largest linked chunk at K.
 
 ## 1. Wallet refresh and anchor-selection analysis
 
@@ -65,34 +72,36 @@ workflows?*
   sync-lag signal in `G` (more common with the 90 s CLI default).
 - **Yes for batch/offline/exchange workflows:** multiple txs built against one
   cached snapshot share `R` exactly, independent of the refresh interval. On
-  the single-actor stressnet this is what produces the large shared-`R`
-  clusters (up to 11,004 txs in the full dataset).
-- **Prevalence is not measurable on the current stressnet:** it is dominated
-  by the spam/stress tool and has only wallet2; mainnet mixed-traffic
-  measurement is needed after FCMP++ activation.
+  the stressnet this can produce large shared-`R` clusters (up to 11,004 txs in
+  the full dataset), though shared `R` can also come from independent txs/shared
+  public tip/mempool dwell; actor attribution is unverified.
+- **Prevalence is not measurable on the current stressnet:** it has spam-like
+  traffic with unverified actor attribution and only wallet2; mainnet
+  mixed-traffic measurement is needed after FCMP++ activation.
 
 ## 3. Mitigation design and wallet guidance
 
 Detailed replay: `11-anchor-policy-mitigation.md`; full 762k-tx results in
-`results/mitigation_full.csv`.
+`results/mitigation_full.csv`. **These are candidate mitigations for
+batch/offline workflows, not a validated per-tx default.**
 
-1. **Primary mitigation: re-anchor each transaction to the current synced tip
-   at broadcast time** (or refresh the tree cache before building/broadcasting
-   each tx). This is already the behavior of a tip-tracking hot wallet for
-   single sends; extend it to batch and offline/cold-signing workflows. In
-   replay it removes all cross-block shared-`R` clusters (0% vs 97.2% status
-   quo) and does not shrink the nominal anonymity set.
-2. **If per-tx re-anchor is not possible: cap batch reuse** (refresh every K
-   txs, small K). K=100 caps the largest linked chunk at 100 in replay; K=1000
-   leaves larger long-span clusters.
-3. **Do not rely on anchor jitter alone.** Jitter fragments the largest batch
-   into ~90–140 anchors, but independent jitter creates pervasive cross-block
-   collisions (96–99.7% of txs in cross-block `n>=10` clusters). Evaluate any
-   randomized scheme against mixed mainnet traffic first.
-4. **Offline/cold signing:** have the online side provide a fresh synced
-   snapshot per tx (or a small capped batch) rather than one snapshot for a
-   large batch. Re-anchoring at broadcast can be done by the online side without
-   touching the membership proof.
+1. **Do not force per-tx tree refresh/proof rebuild as a universal default.**
+   Ordinary hot wallets already refresh at 20 s/90 s; per-tx refresh is
+   expensive, adds latency, and complicates offline signing. The evidence does
+   not establish a benefit for ordinary low-rate users.
+2. **Target batch/exchange/offline workflows:** cap snapshot reuse at K txs and
+   refresh at batch/session boundaries; avoid reusing one snapshot across many
+   blocks. K=100 caps the largest linked chunk at 100 in replay.
+3. **Treat the `R'=T-1` replay as an idealized upper bound.** It assumes zero
+   mempool dwell; under congestion, independent txs still share the public tip
+   and can wait many blocks. A mempool-aware replay is needed before any wallet
+   change.
+4. **Do not rely on anchor jitter alone.** It fragments the largest cluster but
+   creates pervasive cross-block collisions (96–99.7% of txs in cross-block
+   `n>=10` clusters).
+5. **Offline/cold signing:** provide a fresh synced snapshot per signing
+   session or small capped batch, not one snapshot for a large batch. Re-anchor
+   changes must happen before proof generation (or the proof must be rebuilt).
 
 ## 4. Evidence and tooling
 
@@ -112,12 +121,14 @@ Detailed replay: `11-anchor-policy-mitigation.md`; full 762k-tx results in
 
 ## Caveats
 
-- Stressnet, beta; dominated by one spam/stress tool; no independent-actor
-  prevalence claim.
+- Stressnet, beta; spam-like traffic with **actor attribution unverified**; no
+  independent-actor prevalence claim. Shared `R` can also come from slow
+  blocks, full mempool, or fee ordering.
 - Only the official wallet2 implementation is available on the beta stressnet;
   no third-party FCMP++ wallet could be tested live.
 - Replay uses mined block `T` as the broadcast-time proxy; actual mempool entry
-  times are not available from chain data.
+  times are not available from chain data. `R'=T-1` assumes zero mempool dwell
+  and is an idealized upper bound, not a realistic validation.
 - Mainnet FCMP++ is not live; mainnet mixed-traffic and wallet diversity remain
   future work.
 

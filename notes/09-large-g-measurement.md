@@ -7,6 +7,12 @@ coverage for `G`/shared-`R` grouping inside the window.
 **Sample:** 35,267 FCMP++ transactions in 1,178 non-empty blocks; all have
 `n_tree_layers = 5`.
 
+> **Correction (2026-12-30):** the original “broadcast spread” wording is
+> really **mempool/mining spread**: txs sharing `R` may be independent txs built at
+> the same public tip and waiting through slow blocks/full mempool/fee queue.
+> Actor attribution is unverified; “batch” means a shared-anchor homogeneous
+> cluster. See `15-actor-mempool-caveat.md`.
+
 ## G distribution
 
 `G = T - reference_block`. min 1, max 92, mean 8.30, median 1;
@@ -43,7 +49,7 @@ G>2 source breakdown:
 | source | txs | share |
 |---|---:|---:|
 | G ≤ 2 | 28,285 | 80.20% |
-| G > 2, `minG = 1` cluster (broadcast spread) | 6,847 | 19.41% |
+| G > 2, `minG = 1` cluster (mempool/mining spread) | 6,847 | 19.41% |
 | G > 2, `minG = 2` cluster | 74 | 0.21% |
 | G > 2, `minG > 2` cluster (stale anchor at first mine) | 61 | 0.17% |
 
@@ -73,17 +79,18 @@ spread.
 - Blocks are not single-anchor: 1,178 blocks have mean 1.79 distinct `R`
   (median 2, max 4); 799 blocks have ≥2 distinct anchors. Shared-`R` grouping
   recovers coherent batches, but a shared anchor does not "stand out" as rare
-  on this single-actor stressnet.
+  on this stressnet (actor attribution unverified).
 
 ## Reading
 
 - The mechanism is **build-time snapshot reuse**, not necessarily a wallet
   lagging behind tip: the top batches start with `G=1` (fresh tip anchor) and
   then reuse that same `R` for 90/77/18 blocks, producing the long `G` tail.
-- Shared `R` still groups the batch exactly: one anchor recovers thousands of
-  transactions with uniform shape/fee/extra fields. The linkability strength
-  scales with batch size and reuse duration, not with initial sync lag.
-- Caveats: single stressnet window dominated by the spam/stress tool; all
+- Shared `R` still groups the cluster exactly: one anchor recovers thousands of
+  transactions with uniform shape/fee/extra fields. Combined with slow
+  blocks/full mempool/fee ordering, this does not prove a single actor; the
+  linkability strength scales with cluster size and reuse duration.
+- Caveats: single stressnet window with spam-like traffic (actor attribution unverified); all
   FCMP++ txs, no independent wallet implementations; no actor-identity claim.
   Mainnet mixed traffic may have different batch prevalence and anchor
   diversity.
@@ -101,7 +108,7 @@ all `n_tree_layers=5`).
   p99.9=315. `G=1` 48.5%, `G=2` 19.6%.
 - 8,188 distinct anchors. Decomposition:
   - `G<=2`: 518,954 txs (68.07%);
-  - `G>2` from `minG=1` broadcast spread: 169,476 (22.23%);
+  - `G>2` from `minG=1` mempool/mining spread: 169,476 (22.23%);
   - `G>2` from `minG=2`: 41,446 (5.44%);
   - `G>2` from `minG>2` (initially stale anchor): 32,505 (**4.26%**).
   - 420 clusters have `minG>2`; 7,768 have `minG<=2`.

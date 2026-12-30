@@ -66,8 +66,8 @@ Oracle/realistic ratio: `4.09x` at 0.1% adoption, `3.21x` at 1%, `2.21x` at 5%,
 
 ## Caveats
 
-- Beta stressnet, single-actor spam traffic; mechanism generalizes, prevalence
-  does not.
+- Beta stressnet with spam-like traffic; actor attribution unverified;
+  mechanism generalizes, prevalence does not.
 - `get_output_distribution` started at height 1,220,516 (daemon limitation);
   total outputs match the node's histogram, so the set is effectively complete.
 - Min-entropy metric `A_inf`; other metrics (Shannon, OSPEAD effective ring)

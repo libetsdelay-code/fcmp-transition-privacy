@@ -3,6 +3,12 @@
 **Date:** 2026-12-14 · **Node:** `seraphis-migration/monero` `v0.19.0.0-beta.3.1` (verified), `--testnet`
 FCMP++/Carrot beta stressnet, synced. Supersedes v1 (which left the `G` distribution unquantified).
 
+> **Correction (2026-12-30):** actor attribution is not confirmed. Shared `R`
+> can include independent txs built at the same public tip or waiting through
+> slow blocks, a full mempool, or fee ordering. “Batch” below means a
+> shared-anchor homogeneous cluster, not proof of one actor. The mitigation
+> direction is not a validated per-tx fix. See `15-actor-mempool-caveat.md`.
+
 ## Summary
 
 - **(v1, holds) No spent-output-age leak.** The wallet anchors `reference_block = n_tree_synced_blocks − 1`
@@ -64,17 +70,17 @@ that batch spans, *every* block is full of other txs anchored to *other* older b
 batches**, not one stale batch against a clean tip-tracking backdrop. So on this data a batch does **not**
 visibly stand out against independent normal traffic, and the earlier "98.6% single-block / ~10%
 cross-block rarity" interpretation is misleading: cross-block anchor reuse is *common* here, not a rare
-standout. (Almost certainly because the stressnet is one spam tool running many parallel batch jobs, so
-"separating the batches" is separating one actor's jobs, not picking a real actor out of a crowd.)
+standout. The stressnet may be spam-like traffic running many parallel jobs
+(or multiple actors); the data cannot distinguish one actor's jobs from a crowd.
 
 **Honest net:** FCMP++ removes the per-tx spend-age leak (solid), and shared `reference_block` is a real
 *build-time* grouping mechanism (demonstrated). Whether it distinguishes *independent real actors* cannot
-be shown on a single-actor stressnet — that needs mixed mainnet traffic. It links *builds*, not *spends*,
+be shown on the stressnet (actor attribution unverified) — that needs mixed mainnet traffic. It links *builds*, not *spends*,
 and never touches the membership proof's unlinkability.
 
 ## Mainnet relevance (generalization — stated carefully)
 
-The specific actor observed here is the **stressnet spam/stress tool**, so this is *not* evidence about
+The traffic observed here is spam-like stressnet traffic; attribution to one actor is unverified, so this is *not* evidence about
 real user behavior. But the mechanism is protocol-level and will apply on mainnet to any workflow that
 signs a batch against one tree snapshot:
 - **Exchange batch withdrawals** (many outputs, built together) → shared R links the batch.
@@ -91,10 +97,10 @@ a shared rare R.
 
 ## Honest caveats
 
-- Stressnet, beta; the observed batcher is the stress tool, not a real wallet. The *mechanism* is what
+- Stressnet, beta; traffic is spam-like and actor attribution is unverified, not a measured real-wallet population. The *mechanism* is what
   generalizes, not these numbers.
 - Not yet measured: cross-wallet G across genuinely independent *implementations* (the stressnet is
-  effectively wallet2 + the spam tool). Needs more wallet diversity or mainnet data.
+  effectively wallet2 + spam-like traffic; actor attribution unverified). Needs more wallet diversity or mainnet data.
 - "Rarity of R" as a linkability metric is argued, not yet quantified against a realistic mixed-traffic
   baseline (on mainnet you'd estimate how many independent parties share a given R per block).
 
@@ -125,4 +131,4 @@ refines the picture in `09-large-g-measurement.md`:
   long-span clusters cover 18.1% of the window.
 - Same-block tip bursts (`R=T-1`) are public-tip clusters, not stale batches;
   799/1,178 blocks contain ≥2 distinct anchors, so shared `R` groups builds but
-  does not stand out as rare on this single-actor chain.
+  does not stand out as rare on this stressnet (actor attribution unverified).

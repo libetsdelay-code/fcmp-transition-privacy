@@ -7,7 +7,7 @@ anchor reveals.
 Status: preliminary / in progress (2026-12-28).
 
 Public discussion:
-- [seraphis-migration/monero#512](https://github.com/seraphis-migration/monero/issues/512) — `reference_block` batch linkability
+- [seraphis-migration/monero#512](https://github.com/seraphis-migration/monero/issues/512) — `reference_block` shared-anchor linkability (actor attribution unverified)
 - [seraphis-migration/monero#495](https://github.com/seraphis-migration/monero/issues/495) — stressnet measurements
 - [MAGIC Monero Fund application #52](https://github.com/MAGICGrants/Monero-Fund/issues/52) — funding application for this work
 
@@ -18,17 +18,20 @@ Public discussion:
   spent. The ring-era spend-age/decoy analysis has no FCMP++ analogue.
 - **`reference_block` is a build-time metadata field.** Transactions built
   against one tree snapshot share the same anchor. Grouping by it recovers
-  coherent batches; on the single-actor stressnet it does not establish
-  prevalence or distinguish real independent actors. Across the full post-fork
-  collection (762,381 FCMP txs, 8,590 blocks), one shared anchor links 11,004
-  txs over 27 blocks (1-in/2-out early spam); the largest 2-in/16-out cluster
-  links 4,096 txs over 90 blocks. 4.26% of txs start with an anchor >2 blocks
-  stale, while 22.2% have G>2 from batch broadcast spread. Replaying anchor
-  policies: re-anchoring each tx at broadcast eliminates cross-block shared-`R`
-  clusters (0% vs 97.2% status quo; largest same-block public-tip cohort
-  1,361), while jitter fragments the largest batch but creates pervasive
-  cross-block collisions; capping reuse at K txs caps the largest linked chunk
-  at K.
+  coherent, internally uniform clusters, but **actor attribution is not
+  confirmed**: a shared anchor can also come from independent spam/ordinary
+  txs built at the same public tip or waiting through slow blocks, a full
+  mempool, or fee ordering. Across the full post-fork collection (762,381 FCMP
+  txs, 8,590 blocks), one shared anchor links 11,004 txs over 27 blocks
+  (1-in/2-out early cluster); the largest 2-in/16-out cluster links 4,096 txs
+  over 90 blocks. 4.26% start with an anchor >2 blocks stale, while 22.2% have
+  G>2 from mempool/mining spread (not proof of batch broadcast). In an
+  idealized replay assuming immediate inclusion (`R'=T-1`), re-anchoring
+  removes cross-block shared-`R` clusters (0% vs 97.2% status quo), but that is
+  an upper bound; under congestion, independent txs still share the public tip
+  and can wait many blocks. Jitter fragments the largest cluster but creates
+  pervasive cross-block collisions; capping reuse at K txs caps the largest
+  linked chunk at K. See `15-actor-mempool-caveat.md`.
 - **Wallet refresh behavior.** `wallet-rpc` defaults to a 20 s auto-refresh,
   `wallet-cli` to 90 s; the transaction builder uses the cached tree tip.
   Simulation: default intervals alone rarely cluster ordinary low-rate sends,
@@ -56,8 +59,8 @@ Public discussion:
 
 ## Caveats
 
-- Beta stressnet, dominated by one spam tool: the mechanism generalizes, the
-  prevalence does not.
+- Beta stressnet with spam-like traffic; actor attribution is unverified: the
+  mechanism generalizes, the prevalence does not.
 - Mainnet FCMP++ is not live yet. Stressnet numbers are not mainnet
   predictions; the ring-era mainnet stand-in is a shape proxy only.
 - The effective-anonymity method is published prior art. This is an empirical
@@ -78,8 +81,9 @@ Public discussion:
 - `notes/10-m1-report.md` — consolidated M1 report: calibrated `f_S`, stressnet/mainnet brackets, prior sensitivity, G measurement
 - `notes/11-anchor-policy-mitigation.md` — anchor-policy mitigation replay and wallet guidance
 - `notes/12-m2-report.md` — consolidated M2 report: wallet refresh, live experiment, mitigation, wallet guidance
-- `notes/13-wallet2-mitigation-proposal.md` — concrete wallet2 fresh-anchor-per-tx mitigation proposal
+- `notes/13-wallet2-mitigation-proposal.md` — wallet2 batch/offline mitigation options (per-tx refresh not default)
 - `notes/14-multiwindow-validation.md` — preliminary multi-window `f_S` validation (negative/variance result)
+- `notes/15-actor-mempool-caveat.md` — correction: actor attribution, mempool dwell, mitigation caveats
 - `scripts/` — stdlib-only tools
 - `results/` — CSV and run outputs
 
