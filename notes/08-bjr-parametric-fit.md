@@ -100,8 +100,42 @@ so it is consistent with the gate but biased low; the direct fit (23.573%) is
 the better calibration. BJR's tail remains sensitive to its component
 assumption / regularization even with 100k rings.
 
+## K/II sensitivity (2026-12-30)
+
+Ran 10 two-pass BJR variants on the 100k rings (7h queue; 10/14 variants
+completed before the time budget):
+
+| variant | dominant mixing | Beta2 MAP | eff ring | Beta2 tail `s>0.8` |
+|---|---:|---:|---:|---:|
+| K2, II10 | 0.9421 | 30.166% | 3.315 | 56.82% |
+| K3, II10 | 0.9985 | 15.790% | 6.333 | 9.27% |
+| K4, II5 | 0.9259 | 23.570% | 4.243 | 0.32% |
+| K4, II8 | 0.9553 | 22.998% | 4.348 | 0.008% |
+| **K4, II10** (standard) | **0.9604** | **22.527%** | **4.44** | **0.014%** |
+| K4, II12 | 0.9603 | 22.477% | 4.449 | 0.016% |
+| K4, II15 | 0.9565 | 21.009% | 4.760 | 0.022% |
+| K4, II20 | 0.9431 | 24.110% | 4.148 | 0.018% |
+| K5, II10 | 0.9427 | 22.638% | 4.417 | 0.035% |
+| K6, II10 | 0.9456 | 21.800% | 4.587 | 0.034% |
+| K8, II10 | 0.9238 | 15.561% | 6.426 | 0.386% |
+
+Read:
+
+- **The BJR estimate is model-sensitive:** Beta2 MAP spans 15.6–30.2% across
+  variants; K=4 II variants span 21.0–24.1%. High-K/II runs produce negative
+  mixing proportions (e.g., K6 component 6, K8 components), so the component
+  fit is unstable; K=2/3/8 distort the tail.
+- **K4, II5 matches the OSPEAD gate (23.570% / 4.243) but still clips the
+  tail** (0.32% mass `s>0.8` vs 16.7% direct) and gives an unstable mixing
+  vector (`0.926 / 0.075 / 0.004 / -0.002`). Matching the MAP gate alone does
+  not validate the tail.
+- The tail clipping is therefore robust to K/II within the stable K=4 region;
+  the direct Patra-Sen + Beta2 fit (23.573%, 16.7% tail `s>0.8`) remains the
+  preferred calibration.
+
 ## Files
 
+- `results/variant_eval.csv` — K/II variant attack/eff-ring/tail results
 - `results/patra_sen_second30.csv`, `results/mixing30.csv` — BJR30 output
 - `results/patra_sen_second100.csv`, `results/mixing100.csv`,
   `results/fs_smooth_curves100.csv`, `results/bjr100_eval.txt` — BJR100k output

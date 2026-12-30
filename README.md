@@ -46,7 +46,9 @@ Public discussion:
   floor remains prior-driven and stressnet-specific. Validation: BJR100k + 16
   bootstrap replicates give Beta2 MAP **22.93% ± 0.65** (range 21.91–24.06),
   consistent with OSPEAD 23.54% but still low because BJR clips the tail; the
-  direct fit remains preferred (23.573%).
+  direct fit remains preferred (23.573%). BJR K/II sensitivity spans 15.6–30.2%
+  (K=4 II variants 21.0–24.1%); high K/II gives negative mixing and K4 II5
+  matches the MAP gate only by still clipping the tail.
 - **Stressnet cost measurements.** FCMP++ 2-in/2-out transaction ~8,765 B
   (~4.0x CLSAG+BP+), cold verification ~49 ms, wallet scan ~0.059 ms/tx.
 

@@ -123,7 +123,7 @@ Details: `09-large-g-measurement.md`. Complete window 3,105,500–3,107,000
 - The upgrade-oracle eligibility model ("youngest `a·N` outputs") is one model
   of post-upgrade receive behavior.
 
-## Post-M1 validation (2026-12-29)
+## Post-M1 validation (2026-12-29/30)
 
 - BJR100k (`100,002` rings) + 16 bootstrap replicates: Beta2 MAP **22.93% ±
   0.65** (range 21.91–24.06), effective ring 4.36 ± 0.12. BJR100k point:
@@ -134,6 +134,10 @@ Details: `09-large-g-measurement.md`. Complete window 3,105,500–3,107,000
   1-in/2-out spam); full mitigation replay confirms re-anchor at broadcast
   eliminates cross-block shared-`R` clusters (0% vs 97.2% status quo). See
   updated `08`, `09`, `11`.
+- BJR K/II sensitivity (10 variants): Beta2 MAP spans 15.6–30.2%; K=4 II
+  variants 21.0–24.1%. K4 II5 hits 23.57% but still clips the tail (0.32%
+  `s>0.8`); high K/II gives negative mixing. Tail clipping is robust; direct
+  fit remains preferred. Full table in `08` / `results/variant_eval.csv`.
 
 ## Files
 
