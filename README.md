@@ -31,7 +31,12 @@ Public discussion:
   an upper bound; under congestion, independent txs still share the public tip
   and can wait many blocks. Jitter fragments the largest cluster but creates
   pervasive cross-block collisions; capping reuse at K txs caps the largest
-  linked chunk at K. See `15-actor-mempool-caveat.md`.
+  linked chunk at K. A fee/slow-block test (`16-mempool-fee-test.md`) finds
+  high-G txs are higher-fee and spans are uncorrelated with slow/full blocks;
+  early 1-in/2-out clusters sit in extremely full equal-fee blocks (capacity /
+  equal-fee spillover possible), while the 2-in/16-out `R=3,105,584` cluster is
+  not explained by congestion. Actor attribution remains unverified. See
+  `15-actor-mempool-caveat.md`.
 - **Wallet refresh behavior.** `wallet-rpc` defaults to a 20 s auto-refresh,
   `wallet-cli` to 90 s; the transaction builder uses the cached tree tip.
   Simulation: default intervals alone rarely cluster ordinary low-rate sends,
@@ -85,6 +90,7 @@ Public discussion:
 - `notes/13-wallet2-mitigation-proposal.md` — wallet2 batch/offline mitigation options (per-tx refresh not default)
 - `notes/14-multiwindow-validation.md` — preliminary multi-window `f_S` validation (negative/variance result)
 - `notes/15-actor-mempool-caveat.md` — correction: actor attribution, mempool dwell, mitigation caveats
+- `notes/16-mempool-fee-test.md` — fee / slow-block / full-block test of shared-anchor spans
 - `scripts/` — stdlib-only tools
 - `results/` — CSV and run outputs
 
