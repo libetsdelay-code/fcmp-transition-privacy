@@ -2,8 +2,16 @@
 
 **Date:** 2026-12-28
 **Scope:** first public report for the FCMP++ transition-privacy work:
-calibrated real-spend prior, effective-vs-nominal anonymity on the FCMP++ beta
-stressnet, and the large-sample `reference_block`/`G` measurement.
+calibrated real-spend prior, effective-vs-nominal anonymity on the FCMP++
+beta stressnet, and the large-sample `reference_block`/`G` measurement.
+
+> **Correction (2026-12-30):** the `f_S` / `A_inf=195` / `9,069` numbers in
+> this report used decoy samples at tip 3,838,073 for rings from
+> 3,821,674–3,822,910. Correct per-window decoy at 3,822,910 gives recent100k
+> direct Beta2 **15.335%** (smooth 22.582%); the earlier 23.573% OSPEAD match
+> was a decoy-tip artifact. Across the four correct 100k windows the stressnet
+> `A_inf_realistic` range is **55–326**. Treat all absolute floors in this
+> report as provisional; see `17-fs-bootstrap-uncertainty.md`.
 
 ## Summary
 

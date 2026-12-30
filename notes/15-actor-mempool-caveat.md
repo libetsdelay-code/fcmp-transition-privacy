@@ -66,5 +66,6 @@
 - Mempool-aware mitigation replay instead of `R'=T-1`.
 
 See also `notes/14-multiwindow-validation.md` for the separate `f_S`
-time-stability caveat, and `notes/16-mempool-fee-test.md` for the
-fee/slow-block/full-block test on the full dataset.
+time-stability caveat, `notes/16-mempool-fee-test.md` for the
+fee/slow-block/full-block test, and `notes/17-fs-bootstrap-uncertainty.md` for
+the bootstrap/decoy-tip correction.

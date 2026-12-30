@@ -42,24 +42,19 @@ Public discussion:
   Simulation: default intervals alone rarely cluster ordinary low-rate sends,
   while batch builders, exchange withdrawals, and offline signers share the
   anchor by construction.
-- **Transition anonymity bracket.** Applying the effective-vs-nominal anonymity
-  metric (Möser et al. 2018 / OSPEAD lens) to FCMP. On the beta stressnet
-  (`N_t = 9,489,139` outputs), with a locally calibrated `f_S` (BJR +
-  Patra-Sen + 2-component Beta fit; MAP 23.57% vs OSPEAD 23.54%), the realistic
-  guessing effective set is ~195 outputs (`rho ~ 48,729`); the upgrade-oracle
-  gap is ~2.47x at 0.1% adoption and collapses to ~1.20x at 20%. Under the
-  earlier wallet2 gamma stand-in the floor was ~1,182 outputs (`rho ~ 8,026`)
-  and the gap ~4.1x at 0.1%. On the mainnet ring-era stand-in with the calibrated
-  `f_S`: `A_inf = 9,069` (`rho = 18,871`), gap `1.50x` at 0.1%. The absolute
-  floor remains prior-driven and stressnet-specific. Validation: BJR100k + 16
-  bootstrap replicates give Beta2 MAP **22.93% ± 0.65** (range 21.91–24.06),
-  consistent with OSPEAD 23.54% but still low because BJR clips the tail; the
-  direct fit remains preferred (23.573%). BJR K/II sensitivity spans 15.6–30.2%
-  (K=4 II variants 21.0–24.1%); high K/II gives negative mixing and K4 II5
-  matches the MAP gate only by still clipping the tail. **Caveat:** 30k-window
-  validation gave Beta2 MAP 10.8–40.3%; 100k-window follow-up gives direct
-  Beta2 MAP 17.0–40.4% and BJR Beta2 21.0–56.7% with unstable mixing;
-  single-window calibration is not yet time-validated.
+- **Transition anonymity bracket (provisional).** Applying the effective-vs-nominal
+  anonymity metric (Möser et al. 2018 / OSPEAD lens) to FCMP. The `f_S`
+  calibration is **not time-validated**: 100k-ring mainnet windows give direct
+  Beta2 MAP **17.0–40.4%** and BJR Beta2 **21.0–56.7%** with unstable mixing;
+  the earlier recent100k **23.57%** OSPEAD match and `A_inf=195` / `9,069`
+  floors were an artifact of using decoy samples at tip 3,838,073 instead of
+  the ring window's tip 3,822,910 (corrected recent100k direct Beta2 15.335%,
+  smooth 22.582%; see `notes/17-fs-bootstrap-uncertainty.md`). Across the four
+  correct 100k windows, the stressnet realistic `A_inf` range is **55–326**
+  (`rho` 29,094–172,375), with oracle gap **1.35x–9.30x** at 0.1% adoption.
+  Under the gamma stand-in the floor is 1,182 (`rho` 8,026), gap ~4.1x at 0.1%.
+  Absolute floors remain prior-driven, window-dependent, and provisional;
+  mainnet propagation is pending. Do not report a single validated floor.
 - **Stressnet cost measurements.** FCMP++ 2-in/2-out transaction ~8,765 B
   (~4.0x CLSAG+BP+), cold verification ~49 ms, wallet scan ~0.059 ms/tx.
 
@@ -88,9 +83,10 @@ Public discussion:
 - `notes/11-anchor-policy-mitigation.md` — anchor-policy mitigation replay and wallet guidance
 - `notes/12-m2-report.md` — consolidated M2 report: wallet refresh, live experiment, mitigation, wallet guidance
 - `notes/13-wallet2-mitigation-proposal.md` — wallet2 batch/offline mitigation options (per-tx refresh not default)
-- `notes/14-multiwindow-validation.md` — preliminary multi-window `f_S` validation (negative/variance result)
+- `notes/14-multiwindow-validation.md` — multi-window `f_S` validation (negative/variance + decoy-tip correction)
 - `notes/15-actor-mempool-caveat.md` — correction: actor attribution, mempool dwell, mitigation caveats
 - `notes/16-mempool-fee-test.md` — fee / slow-block / full-block test of shared-anchor spans
+- `notes/17-fs-bootstrap-uncertainty.md` — bootstrap within/between-window variance + decoy-tip bug correction
 - `scripts/` — stdlib-only tools
 - `results/` — CSV and run outputs
 

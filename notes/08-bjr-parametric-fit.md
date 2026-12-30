@@ -4,6 +4,15 @@
 **Data:** mainnet ring-16 sample `rings_100k.csv` (100,002 rings, heights
 3,821,674–3,822,910, 1,236-block window; 1,600,032 ring-member ages), plus
 2,000,000 wallet2 `GammaPicker` decoy ages at tip 3,838,073.
+
+> **Correction (2026-12-30):** all recent100k/BJR30/BJR100k/16-bootstrap/K-II
+> numbers in this note used decoy samples at tip 3,838,073, **15,163 blocks
+> after** the rings_100k heights. With the correct per-window decoy at
+> `ref_tip=3,822,910`, recent100k direct Beta2 is **15.335%** (smooth PAVA
+> 22.582%, PAVA raw 48.647%, tail>0.8 0.361). The earlier 23.573% match to
+> OSPEAD 23.54% was an artifact of the mismatched decoy tip. Multi-window
+> `w3750/w3550/w3350/w3150` results used per-window decoys and are unaffected.
+> See `17-fs-bootstrap-uncertainty.md`.
 **Target:** OSPEAD Milestone 2 published status-quo MAP-decoder baseline:
 23.540% attack success / effective ring 4.20.
 

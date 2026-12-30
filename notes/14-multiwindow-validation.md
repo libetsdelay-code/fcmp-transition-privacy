@@ -9,6 +9,14 @@ the 100k follow-up below confirms direct Beta2 MAP 17.0–40.4% and BJR 21.0–5
 across windows. The single-window calibration should not be treated as a
 time-stable `f_S`.
 
+> **Correction (2026-12-30):** the recent100k row below used decoy samples at
+> `ref_tip=3,838,073` (15,163 blocks after the rings_100k heights
+> 3,821,674–3,822,910). With the correct per-window decoy at `3,822,910`,
+> recent100k direct Beta2 is **15.335%** (smooth PAVA 22.582%, PAVA raw
+> 48.647%, tail>0.8 0.361). The `w3750/w3550/w3350/w3150` rows used
+> per-window decoys and are unaffected. See
+> `17-fs-bootstrap-uncertainty.md`.
+
 ## Method
 
 - Fast ring extractor `scripts/ring_age_fast.py`: resolves output creation
@@ -30,7 +38,8 @@ time-stable `f_S`.
 
 | window | rings | PAVA MAP | PAVA tail `>0.8` | Beta2 MAP | eff ring | Beta2 tail `>0.8` | Beta2 fit SSE |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| recent100k | 100,002 | 66.96% | 17.3% | **23.573%** | 4.242 | 16.7% | 2.54 |
+| recent100k (old decoy tip; invalid) | 100,002 | 66.96% | 17.3% | 23.573%* | 4.242 | 16.7% | 2.54 |
+| recent100k (corrected decoy tip) | 100,002 | 48.65% | 35.3% | **15.335%** | 6.521 | 36.1% | 0.30 |
 | w3750 | 30,119 | 69.23% | 36.9% | **40.338%** | 2.479 | 38.0% | 0.31 |
 | w3550 | 30,069 | 67.08% | 11.9% | **10.835%** | 9.229 | 11.1% | 3.93 |
 | w3350 | 30,027 | 80.26% | 0.85% | **26.901%** | 3.717 | 1.84% | 4.62 |
@@ -63,7 +72,8 @@ Collected 100k rings per window for the four windows (`w3750`, `w3550`,
 
 | window | direct Beta2 MAP | direct tail `>0.8` | BJR Beta2 MAP | BJR tail `>0.8` | BJR mixing note |
 |---|---:|---:|---:|---:|---|
-| recent100k | **23.573%** | 16.7% | 22.527% (BJR100k) | 0.014% | standard |
+| recent100k (old decoy tip; invalid) | 23.573%* | 16.7% | 22.527%* | 0.014% | old decoy |
+| recent100k (corrected decoy tip) | **15.335%** | 36.1% | — | — | decoy at 3,822,910 |
 | w3750 | **40.389%** | 38.8% | **56.719%** | 15.35% | 4th component 2.9% |
 | w3550 | **17.012%** | 7.4% | **37.585%** | 6.56% | 4th component -0.36% |
 | w3350 | **27.905%** | 2.3% | **40.843%** | 0.00% | 4th component -0.26% |
