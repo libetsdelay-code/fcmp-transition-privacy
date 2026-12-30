@@ -91,6 +91,7 @@ Public discussion:
 - `notes/16-mempool-fee-test.md` — fee / slow-block / full-block test of shared-anchor spans
 - `notes/17-fs-bootstrap-uncertainty.md` — bootstrap within/between-window variance + decoy-tip bug correction
 - `notes/18-smooth-pava-range.md` — smoothed-PAVA stressnet/mainnet bracket ranges
+- `notes/19-recap.md` — accessible project recap and current status
 - `scripts/` — stdlib-only tools
 - `results/` — CSV and run outputs
 
