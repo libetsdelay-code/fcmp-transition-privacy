@@ -138,6 +138,10 @@ Details: `09-large-g-measurement.md`. Complete window 3,105,500–3,107,000
   variants 21.0–24.1%. K4 II5 hits 23.57% but still clips the tail (0.32%
   `s>0.8`); high K/II gives negative mixing. Tail clipping is robust; direct
   fit remains preferred. Full table in `08` / `results/variant_eval.csv`.
+- Preliminary multi-window direct validation (4 new 30k-ring windows): Beta2
+  MAP 10.8–40.3% and `tail>0.8` 0.85–36.9% vs 23.57% / 16.7% on the recent
+  100k window. Single-window calibration is not yet time-validated; absolute
+  floors remain provisional. See `14-multiwindow-validation.md`.
 
 ## Files
 

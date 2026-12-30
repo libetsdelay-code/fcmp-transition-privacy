@@ -48,7 +48,9 @@ Public discussion:
   consistent with OSPEAD 23.54% but still low because BJR clips the tail; the
   direct fit remains preferred (23.573%). BJR K/II sensitivity spans 15.6–30.2%
   (K=4 II variants 21.0–24.1%); high K/II gives negative mixing and K4 II5
-  matches the MAP gate only by still clipping the tail.
+  matches the MAP gate only by still clipping the tail. **Caveat:** preliminary
+  4-window validation (30k rings each) gives Beta2 MAP 10.8–40.3% and
+  `tail>0.8` 0.85–36.9%; single-window calibration is not yet time-validated.
 - **Stressnet cost measurements.** FCMP++ 2-in/2-out transaction ~8,765 B
   (~4.0x CLSAG+BP+), cold verification ~49 ms, wallet scan ~0.059 ms/tx.
 
@@ -77,6 +79,7 @@ Public discussion:
 - `notes/11-anchor-policy-mitigation.md` — anchor-policy mitigation replay and wallet guidance
 - `notes/12-m2-report.md` — consolidated M2 report: wallet refresh, live experiment, mitigation, wallet guidance
 - `notes/13-wallet2-mitigation-proposal.md` — concrete wallet2 fresh-anchor-per-tx mitigation proposal
+- `notes/14-multiwindow-validation.md` — preliminary multi-window `f_S` validation (negative/variance result)
 - `scripts/` — stdlib-only tools
 - `results/` — CSV and run outputs
 
