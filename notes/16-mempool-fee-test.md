@@ -95,3 +95,14 @@ ones (mean delta is positive).
 - `results/mempool_fee_test.json` — aggregate results
 - `results/cluster_fee_stats.csv` — per-`R` cluster fee/congestion stats
 - `results/blocks_full.csv` — block height/timestamp/num_txes
+
+## Correction (2026-12-31): "full95" does not mean full
+
+`full95` marks blocks at or above the 95th percentile of transaction COUNT,
+which here is only 36 transactions; the busiest blocks held about 1,300. It is
+a "busier than usual" flag, not a measure of block weight or capacity. The
+`full95` columns and the span-vs-`full95` correlation therefore cannot rule
+congestion in or out. The blocks around `R=3,103,723` and `R=3,103,828` do sit
+near a constant 1,333-1,361 transactions, which is consistent with a capacity
+limit. The arrival-rate test in `notes/20-steady-release-test.md` replaces
+this argument.
